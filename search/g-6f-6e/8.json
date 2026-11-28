@@ -13,6 +13,15 @@
       ],
       "title": "早期パーキンソン病でレボドパ開始は勧められるか",
       "url": "a/early-pd-levodopa-vs-agonist/"
+    },
+    "moca": {
+      "article_type": "term",
+      "hub_score": 0,
+      "terms": [
+        "montrealcognitiveassessment"
+      ],
+      "title": "MoCA（モントリオール認知評価）とは",
+      "url": "a/moca/"
     }
   },
   "version": 1
