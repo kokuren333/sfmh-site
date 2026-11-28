@@ -1192,3 +1192,9 @@ table.data-table, .data-table caption, .data-table tbody, .data-table tr { displ
   .data-table tr > :first-child { min-width: 8em; position: static; }
   .data-table td[data-label]:not([data-label=""])::before { content: none; display: none; }
 }
+
+/* WP-M2-02: detail-page modules (ddx, tx_overview, dose, appraisal) and figure citations */
+.claim-list, .misread-list { margin: 0; padding-inline-start: 1.2em; }
+.claim-list > li + li, .misread-list > li + li { margin-block-start: 4px; }
+.appraisal-flags { margin: 0 0 4px; font-weight: 700; }
+.fig-cites { margin-block-start: var(--space-s); color: var(--color-sub); font-size: var(--fs-small); }

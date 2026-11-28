@@ -8,6 +8,16 @@
       ],
       "title": "パーキンソン病の診断基準と除外基準",
       "url": "a/parkinson-mds-criteria/"
+    },
+    "parkinsons-disease-mds-red-flags": {
+      "article_type": "criteria",
+      "hub_score": 0,
+      "terms": [
+        "internationalparkinsonandmovementdisordersocietymdsdiagnosticcriteria",
+        "mdsclinicaldiagnosticcriteriaforparkinson'sdisease"
+      ],
+      "title": "パーキンソン病MDS基準のレッドフラッグ",
+      "url": "a/parkinsons-disease-mds-red-flags/"
     }
   },
   "version": 1
