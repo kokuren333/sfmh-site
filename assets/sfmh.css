@@ -1,17 +1,72 @@
 /* SFSH base/cards/figures, reused under D-31. Geometry preserved; SFMH color tokens. */
 :root {
-  --color-accent: #0F6E73;
+  /* core (shared with SFSH) */
   --color-bg: #FAFCFC;
-  --color-border: #E6F4F5;
-  --color-soft-surface: #E6F4F5;
-  --color-sub: #1F2D33;
   --color-surface: #FFFFFF;
-  --color-text: #1F2D33;
+  --color-soft-surface: #E6F4F5;
+  --color-surface-raised: #EEF6F8;
+  --color-text: #0B2A3A;
+  --color-sub: #43606E;
+  --color-border: #B9DDE6;
+  --color-border-strong: #5E7D8A;
+  --color-accent: #0F6E73;
+  --color-accent-hover: #0A5559;
+  --color-link-visited: #2B5F78;
+  --color-focus: #0F6E73;
+  --color-accent-soft: #BFEFF9;
+  --color-accent-bright: #19C3E6;
+  --color-on-accent: #FFFFFF;
+  --color-header-bg: #EEF6F8;
+  --color-header-text: #0B2A3A;
+  --color-header-line: #19C3E6;
+  --color-footer-bg: #EEF6F8;
+  --color-footer-text: #43606E;
+  --color-button-bg: #0F6E73;
+  --color-button-text: #FFFFFF;
+  --color-button-hover-bg: #0A5559;
+  --color-table-head-bg: #E6F4F5;
+  --color-selection-bg: #BFEFF9;
+  --color-selection-text: #0B2A3A;
+  /* warning (FIXED, R-13-10; not themeable) */
   --color-warning: #C62828;
+  --color-warning-surface: #FDECEC;
+  --color-warning-text: #C62828;
+  /* sfmh badges (certainty / japan / freshness) */
+  --badge-cert-high-bg: #0F6E73;
+  --badge-cert-high-fg: #FFFFFF;
+  --badge-cert-moderate-bg: #BFEFF9;
+  --badge-cert-moderate-fg: #0B2A3A;
+  --badge-cert-moderate-line: #0A86A8;
+  --badge-cert-low-bg: #E6F4F5;
+  --badge-cert-low-fg: #0B2A3A;
+  --badge-cert-verylow-bg: #FFFFFF;
+  --badge-cert-verylow-fg: #43606E;
+  --badge-cert-unrated-bg: #EEF6F8;
+  --badge-cert-unrated-fg: #43606E;
+  --badge-line: #5E7D8A;
+  --badge-japan-bg: #E6F4F5;
+  --badge-japan-fg: #0B2A3A;
+  --badge-japan-line: #0F6E73;
+  --badge-fresh-bg: #EEF6F8;
+  --badge-fresh-fg: #0B2A3A;
+  /* aliases kept from the previous :root */
   --ep-canon: var(--color-accent);
   --ep-consensus: var(--color-accent);
   --ep-fan-theory: var(--color-accent);
   --ep-sfsh-analysis: var(--color-accent);
+  --ks-knows: var(--color-text);
+  --ks-misbelieves: var(--color-text);
+  --ks-suspects: var(--color-text);
+  --ks-unknown: var(--color-text);
+  --val-ambivalent: var(--color-text);
+  --val-negative: var(--color-text);
+  --val-neutral: var(--color-text);
+  --val-positive: var(--color-accent);
+  /* asset hooks (pixel art is added by the staging step; keep local paths only) */
+  --asset-logo: none;
+  --asset-header-motif: none;
+  --asset-empty-state: none;
+  /* non-color tokens (unchanged) */
   --font-family: ui-sans-serif, -apple-system, system-ui, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
   --fs-body: 17px;
   --fs-h1: 28px;
@@ -19,10 +74,6 @@
   --fs-small: 14px;
   --fw-bold: 600;
   --fw-regular: 400;
-  --ks-knows: var(--color-text);
-  --ks-misbelieves: var(--color-text);
-  --ks-suspects: var(--color-text);
-  --ks-unknown: var(--color-text);
   --layout-figure-gap: 24px;
   --layout-figure-max: 1080px;
   --layout-gutter: 16px;
@@ -45,10 +96,6 @@
   --space-section: 48px;
   --space-xl: 32px;
   --space-xs: 4px;
-  --val-ambivalent: var(--color-text);
-  --val-negative: var(--color-text);
-  --val-neutral: var(--color-text);
-  --val-positive: var(--color-accent);
 }
 /*
  * Site layout and components — AMENDMENT 09 (BRIEF §14, CP-050). Mobile-first; after the OpenAI Apps SDK UI
@@ -1198,3 +1245,302 @@ table.data-table, .data-table caption, .data-table tbody, .data-table tr { displ
 .claim-list > li + li, .misread-list > li + li { margin-block-start: 4px; }
 .appraisal-flags { margin: 0 0 4px; font-weight: 700; }
 .fig-cites { margin-block-start: var(--space-s); color: var(--color-sub); font-size: var(--fs-small); }
+
+/* ===== skin.css ===== */
+/* SFMH skin "Circuit White" — color-only overrides (WP-M6-02).
+ *
+ * Load order: sfmh.css (with its :root replaced by tokens.css) -> this file, appended to the
+ * same stylesheet (assets/sfmh.css). No template change and no new <link> are needed.
+ * Every color comes from a token (var()); no raw hex here. Layout, spacing and type are untouched.
+ *
+ * Rules kept by check_contrast.py --scan-css:
+ *   - warning tokens (--color-warning*) only inside whitelisted components (tokens.json warning.whitelist_classes)
+ *   - --color-accent-bright / --color-header-line are decoration: never `color:`
+ *   - no images here. Pixel-art hooks are the --asset-* variables (value `none` until staging);
+ *     R-13-4: never inside the article body (.text-column content) or figures.
+ */
+
+/* ---------- base ---------- */
+::selection { background: var(--color-selection-bg); color: var(--color-selection-text); }
+a:hover { color: var(--color-accent-hover); }
+:focus-visible { outline-color: var(--color-focus); }
+.chapter a:visited, .refs a:visited, .text-block a:visited, .item-list a:visited, .glossary-list a:visited { color: var(--color-link-visited); }
+
+/* ---------- form parts (UI 3:1 boundaries) ---------- */
+button, input, select { border-color: var(--color-border-strong); background: var(--color-surface); color: var(--color-text); }
+input[type="search"] { background: var(--color-surface); border-color: var(--color-border-strong); }
+button[type="submit"] { background: var(--color-button-bg); color: var(--color-button-text); border-color: var(--color-button-bg); }
+button[type="submit"]:hover { background: var(--color-button-hover-bg); border-color: var(--color-button-hover-bg); }
+input[type="checkbox"] { accent-color: var(--color-accent); }
+
+/* ---------- header strip ---------- */
+.site-header {
+  background-color: var(--color-header-bg);
+  background-image: var(--asset-header-motif);     /* hook: header motif (pixel art, repeat-x) */
+  background-repeat: repeat-x;
+  background-position: right bottom;
+  image-rendering: pixelated;
+  border-block-end: var(--line-strong) solid var(--color-header-line);
+}
+.site-name { color: var(--color-header-text); }
+.site-name::before { content: ""; display: inline-block; background-image: var(--asset-logo); }  /* hook: logo (size set at staging) */
+.site-header nav a { color: var(--color-header-text); border-radius: var(--radius); }
+.site-header nav a:hover { background: var(--color-accent-soft); color: var(--color-header-text); text-decoration: none; }
+.mobile-menu summary { border-color: var(--color-border-strong); background: var(--color-surface); color: var(--color-header-text); }
+
+/* ---------- footer strip ---------- */
+.site-footer { background: var(--color-footer-bg); color: var(--color-footer-text); border-block-start-color: var(--color-border); }
+.site-footer a { color: var(--color-footer-text); }
+.site-footer a:hover { color: var(--color-accent-hover); }
+
+/* ---------- cards / panels ---------- */
+.card, .text-block, .work-row, .element, .person, .sources > li, .quiz-card { background: var(--color-surface); border-color: var(--color-border); }
+.text-block.prose { background: transparent; }
+.nav-card { background: var(--color-surface); border-color: var(--color-border); color: var(--color-text); }
+.nav-card:hover { background: var(--color-soft-surface); border-color: var(--color-accent); }
+.nav-card__title { color: var(--color-accent); }
+.disclosure-panel, .number-record, .key-number { background: var(--color-surface); border-color: var(--color-border); }
+.conclusion-box { background: var(--color-soft-surface); border-color: var(--color-accent); }
+.japan-box { border-color: var(--color-accent); }
+.synopsis-chapter > h2 { border-block-start-color: var(--color-border); }
+.synopsis-chapter__no { color: var(--color-accent); }
+.sibling-pages { border-block-start-color: var(--color-border); }
+.fig--fallback { border-color: var(--color-border); }
+.misread-flag { border-color: var(--color-text); color: var(--color-text); }
+.skip-link:focus { background: var(--color-surface); color: var(--color-accent); }
+
+/* ---------- chips ---------- */
+.chip { background: var(--color-soft-surface); color: var(--color-text); }
+a.chip { border: var(--line-hair) solid var(--color-border-strong); }
+a.chip:hover { background: var(--color-accent-soft); }
+.chip--plain, .chip__sub { color: var(--color-sub); }
+
+/* ---------- tables ---------- */
+th, td { border-color: var(--color-border); }
+th { background: var(--color-table-head-bg); color: var(--color-text); }
+td { background: var(--color-surface); }
+.data-table tr { border-bottom-color: var(--color-border); }
+@media (min-width: 600px) {
+  .data-table tr > * { border-color: var(--color-border); }
+}
+
+/* ---------- badges (R-11 / R-13-11: the text label stays; shape differs by border style) ---------- */
+.fact[data-certainty] > dd,
+.fact[data-caveat="japan_status"] > dd {
+  display: inline-block; justify-self: start; margin: 0; padding: 0 var(--space-s);
+  border: var(--line-hair) solid var(--badge-line); border-radius: var(--radius-pill);
+}
+.fact[data-certainty="high"] > dd { background: var(--badge-cert-high-bg); color: var(--badge-cert-high-fg); border-color: var(--badge-cert-high-bg); }
+.fact[data-certainty="moderate"] > dd { background: var(--badge-cert-moderate-bg); color: var(--badge-cert-moderate-fg); border-color: var(--badge-cert-moderate-line); }
+.fact[data-certainty="low"] > dd { background: var(--badge-cert-low-bg); color: var(--badge-cert-low-fg); border-color: var(--badge-line); }
+.fact[data-certainty="very_low"] > dd { background: var(--badge-cert-verylow-bg); color: var(--badge-cert-verylow-fg); border-style: dashed; border-color: var(--badge-line); }
+.fact[data-certainty="not_rated"] > dd,
+.fact[data-certainty="none"] > dd,
+.fact[data-certainty=""] > dd { background: var(--badge-cert-unrated-bg); color: var(--badge-cert-unrated-fg); border-style: dotted; border-color: var(--badge-line); }
+.fact[data-caveat="japan_status"] > dd { background: var(--badge-japan-bg); color: var(--badge-japan-fg); border-color: var(--badge-japan-line); border-inline-start-width: var(--line-strong); border-radius: var(--radius); }
+[data-freshness] { display: inline-block; padding: 0 var(--space-s); background: var(--badge-fresh-bg); color: var(--badge-fresh-fg); border: var(--line-hair) solid var(--badge-line); border-radius: var(--radius-pill); }
+
+/* ---------- warning components (FIXED colors, whitelist only — R-13-10) ---------- */
+.warning, .harm, .harm-box, .contraindication, .severe-harm,
+.harm-insufficient, .gate-warning, .safety-warning {
+  background: var(--color-warning-surface);
+  border-left: var(--line-strong) solid var(--color-warning);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: var(--space-s) var(--space-m);
+  color: var(--color-text);
+}
+.num--error { color: var(--color-warning); }
+/* .caveat-disagree and .number-record are process records: neutral colors, never the warning color. */
+.caveat-disagree { color: var(--color-sub); }
+
+/* ---------- read-aloud highlight (the TTS module's --tts-* hook; color only) ----------
+ * The module's default (accent at 16% over the block) leaves accent text (cite links) at 4.28:1 on the
+ * soft surface. The opaque trace-soft surface keeps text, sub, accent, hover, visited and .num--error
+ * at 4.5:1 or more (tokens.json pairs on --color-accent-soft). No pixel art inside .tts-host. */
+:root { --tts-highlight-bg: var(--color-accent-soft); }
+
+/* ===== pixel.css ===== */
+/* SFMH skin "Circuit White" — pixel-art layer (WP-M6-01, staging).
+ *
+ * Load order: sfmh.css (its :root replaced by tokens.css) -> skin.css -> this file, all in assets/sfmh.css.
+ * No template / HTML change: every asset hangs on an existing class, attribute or href via
+ * background-image on the element or on its ::before / ::after. Assets are referenced by name
+ * (assets/pixel/<name>.png, relative to this stylesheet), so redrawn PNGs drop in without edits.
+ *
+ * Rules (checked by design/staging/check_staging.py):
+ *   R-13-4  never inside the article body or figures: nothing here targets .synopsis-chapter, .chapter,
+ *           .module-page, [data-block], .claim, glossary definitions, quotes, figure/.fig/svg/table,
+ *           .key-numbers, warning boxes inside chapters.
+ *   R-13-5  image-rendering: pixelated; background-size = native size x integer (1 or 2).
+ *   R-13-7  badges sit on an element that keeps its own text label (dd "中（ハーネス評価）" etc.).
+ *   R-13-10 no color here at all; red only exists inside badge-warning-* PNGs, which are not used
+ *           (the only warning box on article tops sits inside a chapter, i.e. inside the body).
+ * Native sizes: logo-header 72x20, icons/type 16x16, badges 12x12, motif-header-strip 32x8,
+ *               motif-divider 64x7, empty-* 64x48.
+ */
+
+:root {
+  --asset-logo: url("pixel/logo-header.png");
+  --asset-header-motif: url("pixel/motif-header-strip.png");
+  --asset-empty-state: url("pixel/empty-articles.png");
+}
+
+/* ---------- header: logo (x2) and the circuit strip (x2, repeat-x) ---------- */
+.site-header {
+  background-size: 64px 16px;                 /* 32x8 x2 */
+  background-position: left bottom;
+  padding-block-end: calc(var(--space-s) + 16px);
+}
+.site-name { font-size: 0; line-height: 0; }   /* the text "SFMH" stays the link's accessible name */
+.site-name::before {
+  width: 144px; height: 40px;                 /* 72x20 x2 */
+  background-repeat: no-repeat; background-size: 144px 40px;
+  image-rendering: pixelated;
+}
+
+/* ---------- shared: 16px icons (x1) before a text label ---------- */
+.site-header nav a::before,
+.site-footer nav a::before,
+.mobile-menu > summary::before,
+.synopsis-toc > summary::before,
+.entrances a::before,
+.text-column > a[href$="list/1/"]::before,
+.article-meta > p:first-child::before,
+[data-freshness]::before,
+.fact[data-conclusion="japan"] > dt::before,
+.fact[data-caveat="japan_status"] > dt::before,
+.sibling-pages > h2::before,
+.nav-card[href="japan/"] .nav-card__title::before,
+.nav-card[href="sources/"] .nav-card__title::before,
+.nav-card[href="revisions/"] .nav-card__title::before,
+.nav-card[href="history/"] .nav-card__title::before,
+.text-column > .text-block.refs .ref-jurisdiction[data-jurisdiction="日本"]::before {
+  content: ""; display: inline-block; flex: none;
+  width: 16px; height: 16px; margin-inline-end: 6px; vertical-align: -2px;
+  background-repeat: no-repeat; background-size: 16px 16px; background-position: 0 0;
+  image-rendering: pixelated;
+}
+.text-column > .text-block.refs .ref-list a[href^="http"]::after {
+  content: ""; display: inline-block; flex: none;
+  width: 16px; height: 16px; margin-inline-start: 4px; vertical-align: -2px;
+  background: url("pixel/icon-external.png") no-repeat 0 0 / 16px 16px;
+  image-rendering: pixelated;
+}
+
+/* global navigation (header, mobile menu, footer) — by href, the template's fixed four links */
+.site-header nav a[href="./"]::before, .site-header nav a[href$="../"]::before { background-image: url("pixel/icon-home.png"); }
+.site-header nav a[href$="list/1/"]::before, .site-footer nav a[href$="list/1/"]::before { background-image: url("pixel/icon-list.png"); }
+.site-header nav a[href$="search/"]::before { background-image: url("pixel/icon-search.png"); }
+.site-header nav a[href$="about/"]::before, .site-footer nav a[href$="about/"]::before { background-image: url("pixel/icon-about.png"); }
+.mobile-menu > summary::before { background-image: url("pixel/icon-menu.png"); margin-inline-end: 0; }
+.synopsis-toc > summary::before { background-image: url("pixel/icon-list.png"); margin-inline-end: 0; }
+.text-column > a[href$="list/1/"]::before { background-image: url("pixel/icon-list.png"); }
+
+/* search field: magnifier inside the input's left padding (header and search page) */
+.search-controls input[type="search"] {
+  background-image: url("pixel/icon-search.png");
+  background-repeat: no-repeat; background-position: 12px center; background-size: 16px 16px;
+  padding-inline-start: 36px;
+  image-rendering: pixelated;
+}
+
+/* type entrances on the home page: type icon by the ?type= value; unknown types get the provisional icon */
+.entrances a[href*="type="]::before { background-image: url("pixel/type-provisional.png"); }
+.entrances a[href$="type=cq"]::before { background-image: url("pixel/type-cq.png"); }
+.entrances a[href$="type=disease"]::before { background-image: url("pixel/type-disease.png"); }
+.entrances a[href$="type=drug"]::before { background-image: url("pixel/type-drug.png"); }
+.entrances a[href$="type=criteria"]::before { background-image: url("pixel/type-criteria.png"); }
+.entrances a[href$="type=test"]::before { background-image: url("pixel/type-test.png"); }
+.entrances a[href$="type=paper"]::before { background-image: url("pixel/type-paper.png"); }
+.entrances a[href$="type=daily"]::before { background-image: url("pixel/type-daily.png"); }
+.entrances a[href$="type=term"]::before { background-image: url("pixel/type-term.png"); }
+
+/* article header line (meta, outside the body): main source, freshness pill */
+.article-meta > p:first-child::before { background-image: url("pixel/icon-source.png"); }
+[data-freshness]::before { background-image: url("pixel/icon-calendar.png"); }
+
+/* conclusion facts: the Japan rows get the Japan mark on their dt label */
+.fact[data-conclusion="japan"] > dt::before,
+.fact[data-caveat="japan_status"] > dt::before { background-image: url("pixel/icon-japan.png"); }
+
+/* detail-page cards: a few cards get their topic icon in front of the title */
+.nav-card[href="japan/"] .nav-card__title::before { background-image: url("pixel/icon-japan.png"); }
+.nav-card[href="sources/"] .nav-card__title::before { background-image: url("pixel/icon-source.png"); }
+.nav-card[href="revisions/"] .nav-card__title::before { background-image: url("pixel/icon-version.png"); }
+.nav-card[href="history/"] .nav-card__title::before { background-image: url("pixel/icon-history.png"); }
+.sibling-pages > h2::before { background-image: url("pixel/icon-related.png"); }
+.text-column > .text-block.refs .ref-jurisdiction[data-jurisdiction="日本"]::before { background-image: url("pixel/icon-japan.png"); margin-inline-end: 2px; }
+
+/* ---------- certainty badges (12x12 x2) before the dd text label (R-13-7, R-13-11) ---------- */
+.fact[data-certainty] > dd::before {
+  content: ""; display: inline-block;
+  width: 24px; height: 24px; margin-inline-end: 6px; vertical-align: -6px;
+  background-repeat: no-repeat; background-size: 24px 24px;
+  image-rendering: pixelated;
+}
+.fact[data-certainty="high"] > dd::before { background-image: url("pixel/badge-certainty-high.png"); }
+.fact[data-certainty="moderate"] > dd::before { background-image: url("pixel/badge-certainty-moderate.png"); }
+.fact[data-certainty="low"] > dd::before { background-image: url("pixel/badge-certainty-low.png"); }
+.fact[data-certainty="very_low"] > dd::before { background-image: url("pixel/badge-certainty-very-low.png"); }
+.fact[data-certainty="not_rated"] > dd::before,
+.fact[data-certainty="none"] > dd::before,
+.fact[data-certainty=""] > dd::before { background-image: url("pixel/badge-certainty-none.png"); }
+
+/* ---------- section headings outside the body: 16x16 x2 ---------- */
+.essence > h2::before,
+.text-block.glossary > h2::before,
+.text-block.refs > h2::before,
+.disclosure-panel > h2::before,
+.text-column > section:has(> .entrances) > h2::before,
+.text-column > section:has(> .entrances) + section > h2::before,
+.text-column > section:has(> .entrances) + section + section > h2::before {
+  content: ""; display: inline-block;
+  width: 32px; height: 32px; margin-inline-end: 8px; vertical-align: -7px;
+  background-repeat: no-repeat; background-size: 32px 32px;
+  image-rendering: pixelated;
+}
+.essence > h2::before { background-image: url("pixel/icon-related.png"); }
+.text-block.glossary > h2::before { background-image: url("pixel/icon-glossary.png"); }
+.text-block.refs > h2::before { background-image: url("pixel/icon-source.png"); }
+.disclosure-panel > h2::before { background-image: url("pixel/icon-method.png"); }
+.text-column > section:has(> .entrances) > h2::before { background-image: url("pixel/icon-type.png"); }
+.text-column > section:has(> .entrances) + section > h2::before { background-image: url("pixel/icon-hub.png"); }
+.text-column > section:has(> .entrances) + section + section > h2::before { background-image: url("pixel/icon-new.png"); }
+
+/* ---------- card arrows (x1): article rows and detail-page cards ---------- */
+.work-row { padding-inline-end: 40px; }
+.work-row::after,
+.nav-card::after {
+  content: ""; position: absolute; width: 16px; height: 16px;
+  background: url("pixel/icon-chevron-right.png") no-repeat 0 0 / 16px 16px;
+  image-rendering: pixelated; pointer-events: none;
+}
+.work-row::after { right: 16px; top: calc(50% - 8px); }
+.nav-card { position: relative; padding-inline-end: 32px; }
+.nav-card::after { right: 12px; top: 18px; }
+
+/* ---------- empty state: no hub articles yet (home); illustration above the text, x1 ---------- */
+.work-list > li:only-child:not(.work-row) {
+  padding-block-start: 56px;
+  background-image: var(--asset-empty-state);
+  background-repeat: no-repeat; background-position: left top; background-size: 64px 48px;
+  image-rendering: pixelated;
+}
+
+/* ---------- divider motif (64x7 x2) between blocks, never inside a chapter ---------- */
+.essence::before,
+.sibling-pages::before,
+.site-footer::before,
+.text-column > section:has(> .entrances) + section::before,
+.text-column > section:has(> .entrances) + section + section::before {
+  content: ""; display: block; flex: 0 0 100%;
+  height: 14px; margin-block-end: var(--space-l);
+  background: url("pixel/motif-divider.png") no-repeat center top / 128px 14px;
+  image-rendering: pixelated;
+}
+.site-footer::before { margin-block-end: var(--space-s); }
+
+/* ---------- layout fix found while staging (not pixel art; colorless) ----------
+ * The source list item inherits the pill radius of .ref-list > li; with a multi-line reference the
+ * now-visible border (--color-border) draws a large oval across the text. Use the card radius. */
+.sources.ref-list > li { border-radius: var(--radius); padding: var(--space-s) var(--space-m); }
